@@ -1,0 +1,229 @@
+/* TODO: Implementa un reset básico */
+* {
+  /* Remueve márgenes y padding predeterminados */
+  margin: 0;
+  padding: 0; 
+  /* Configura box-sizing: border-box */
+  box-sizing: border-box;
+}
+
+/* TODO: Configura el html */
+html {
+  /* font-size debe ser 100% para accesibilidad */
+  font-size: 100%;
+}
+
+/* TODO: Estilos base del body */
+body {
+  /* font-family con fuentes del sistema */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* font-size en rem */
+  font-size: 1rem;
+  /* line-height apropiado */
+  line-height: 1.6;
+  /* color de texto */
+  color: var(--color-texto);
+  /* background-color */
+  background-color: var(--color-fondo);
+}
+
+/* TODO: Define variables usando HSL */
+:root {
+  /* Color primario base usando HSL - Naranja cálido para mascotas */
+  --color-primario: hsl(29, 25%, 71%);
+  
+  /* Variación clara del color primario */
+  --color-primario-claro: hsl(31, 18%, 48%);
+  
+  /* Variación oscura del color primario */
+  --color-primario-oscuro: hsl(30, 44%, 28%);
+  
+  /* Colores de texto y fondo */
+  --color-texto: hsl(0, 0%, 20%);
+  --color-fondo: hsl(0, 0%, 97%);
+  
+  /* Espaciado */
+  --espaciado-xs: 0.25rem;
+  --espaciado-sm: 0.5rem;
+  --espaciado-md: 1rem;
+  --espaciado-lg: 1.5rem;
+  --espaciado-xl: 2rem;
+}
+
+
+/*
+ * INVESTIGACIÓN: ¿Qué es HSL y por qué usarlo?
+ * 
+ * TODO: Responde estas preguntas en este comentario:
+ * 
+ * 1. ¿Qué significa cada valor en hsl()?
+ *    - H (Hue): Representa el matiz del color, variando de 0 a 360 grados.
+ *    - S (Saturation): Representa la saturación del color, variando de 0% a 100%.
+ *    - L (Lightness): Representa la luminosidad del color, variando de 0% a 100%.
+ * 
+ * 2. ¿Por qué HSL puede ser más útil que HEX o RGB?
+ *    Escribe al menos 2 razones:
+ *    - Es mucho más intuitivo y comprensible para humanos
+ *    - Facilita la manipulación de colores y la creación de paletas
+ * 
+ * 3. Ejemplo práctico: ¿Cuándo usarías HSL en un proyecto real?
+  *    Usaría HSL para crear temas de colores dinámicos o para ajustar fácilmente la luminosidad de un color sin cambiar su matiz.
+ */
+
+ /* TODO: Estiliza el header usando Flexbox */
+
+.header {
+  /* background-color usando variable */
+  background-color: var(--color-primario);
+  /* padding usando rem */
+  padding: var(--espaciado-md);
+  /* box-shadow sutil */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-contenido {
+  /* max-width para limitar ancho */
+  max-width: 1200px;
+   /* margin: 0 auto para centrar */
+  margin: 0 auto;
+  /* padding usando rem */
+  padding: var(--espaciado-md);
+  /* text-align: center */
+  text-align: center;
+}
+
+.titulo-principal {
+  /* font-size usando rem (2.5rem - 3rem) */
+  font-size: 2.5rem;
+  /* margin-bottom usando rem */
+  margin-bottom: var(--espaciado-sm);
+  /* color usando variable HSL */
+  color: var(--color-fondo);
+}
+
+.descripcion {
+  /* font-size usando rem */
+  font-size: 1.25rem;
+  /* color más claro para contraste */
+  color: var(--color-primario-oscuro);
+}
+
+/* TODO: Implementa Grid para la galería */
+.contenedor {
+  /* max-width usando rem */
+  max-width: 1200px;
+  /* margin: 0 auto */
+  margin: 0 auto;
+  /* padding usando rem */
+  padding: var(--espaciado-md);
+}
+
+.galeria {
+  /* display: grid */
+  display: grid;
+  /* grid-template-columns: 3 columnas iguales con repeat() */
+  grid-template-columns: repeat(3, 1fr);
+  /* gap entre tarjetas */
+  gap: var(--espaciado-md);
+}
+
+/* TODO: Estiliza las tarjetas */
+.foto-tarjeta {
+  /* background-color */
+  background-color: var(--color-fondo);
+  /* border-radius */
+  border-radius: var(--espaciado-sm);
+  /* box-shadow */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* overflow: hidden para esquinas redondeadas de imagen */
+  overflow: hidden;
+  /* transition para hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-tarjeta img {
+  /* width: 100% */
+  width: 100%;
+  /* height: 250px */
+  height: 250px;
+  /* object-fit: cover */
+  object-fit: cover;
+  /* display: block */
+  display: block;
+}
+
+.foto-info {
+  /* padding usando rem */
+  padding: var(--espaciado-sm);
+}
+
+.foto-titulo {
+  /* font-size usando rem */
+  font-size: 1.25rem;
+  /* margin-bottom */
+  margin-bottom: var(--espaciado-xs);
+  /* color usando variable */
+  color: var(--color-primario-oscuro);
+}
+
+.foto-descripcion {
+  /* font-size usando rem */
+  font-size: 0.875rem;
+  /* color más claro */
+  color: var(--color-primario-claro);
+  /* margin: 0 */
+  margin: 0;
+}
+
+/* TODO: Efecto hover */
+.foto-tarjeta:hover {
+  /* transform: translateY(-4px) */
+  transform: translateY(-4px);
+  /* box-shadow más pronunciada */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* TODO: Estiliza el footer */
+.footer {
+  /* background-color usando variable oscura */
+  background-color: var(--color-primario-oscuro);
+  /* color claro */
+  color: var(--color-fondo);
+  /* text-align: center */
+  text-align: center;
+  /* padding usando rem */
+  padding: var(--espaciado-md);
+  /* margin-top usando rem */
+  margin-top: var(--espaciado-lg);
+}
+
+/* TODO: Tablets - 2 columnas */
+@media (max-width: 768px) {
+  .galeria {
+    /* grid-template-columns: 2 columnas */
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .titulo-principal {
+    /* font-size más pequeño */
+    font-size: 2rem;
+  }
+}
+
+/* TODO: Móviles - 1 columna */
+@media (max-width: 480px) {
+  .galeria {
+    /* grid-template-columns: 1 columna */
+    grid-template-columns: 1fr;
+  }
+  
+  .titulo-principal {
+    /* font-size aún más pequeño */
+    font-size: 1.75rem;
+  }
+  
+  .contenedor {
+    /* padding reducido */
+    padding: var(--espaciado-sm);
+  }
+}
